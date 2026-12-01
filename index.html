@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18211e">
+<title>Antrim Brewing Tap List</title>
+<style>
+  body { margin: 0; background: #18211e; }
+  img { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+</style>
+<img id="board" src="./latest.png" alt="Antrim Brewing tap list">
+<script>
+  const board = document.querySelector('#board');
+  function refresh() {
+    const next = new Image();
+    next.onload = () => { board.src = next.src; };
+    next.src = './latest.png?minute=' + Math.floor(Date.now() / 60000);
+  }
+  setInterval(refresh, 60000);
+  window.addEventListener('online', refresh);
+</script>
+</html>
